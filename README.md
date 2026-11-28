@@ -56,6 +56,12 @@ yarn build   # production → dist/
 > `@achrinza/node-ipc` (dependensi `@vue/cli-shared-utils`) belum mendeklarasikan
 > dukungan engine Node 26, sehingga `yarn install` tanpa pengaturan ini gagal.
 
+## Presentasi
+
+Slide deck untuk presentasi project (cara pakai + value proposition) ada di
+[`public/presentation/index.html`](public/presentation/index.html). Buka langsung di browser,
+lewat `http://localhost:8080/presentation/index.html`, atau cetak ke PDF dengan `Ctrl+P`.
+
 ## SEO / share link
 
 `public/index.html` berisi metadata Open Graph dan Twitter Card (judul, deskripsi, gambar,

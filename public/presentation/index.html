@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slide deck presentasi CASHY Point Of Sales — aplikasi kasir dan inventory management.">
+  <title>CASHY Point Of Sales — Slide Deck Presentasi</title>
+  <style>
+    :root {
+      --accent: #4257d9;
+      --accent-soft: #eef0ff;
+      --ink: #1f2033;
+      --muted: #6c7280;
+      --paper: #ffffff;
+      --bg: #f3f4f8;
+      --success: #2fb67a;
+      --warning: #f59f00;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .deck { position: relative; width: 100vw; height: 100vh; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      justify-content: safe center;
+      padding: clamp(24px, 5vw, 80px);
+      background: var(--paper);
+      overflow: auto;
+    }
+
+    .slide.active { display: flex; animation: rise .45s ease both; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide--cover {
+      background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.13) 0 18%, transparent 19%),
+                  linear-gradient(125deg, #1c1d2e 0%, #292a4a 58%, var(--accent) 160%);
+      color: #fff;
+    }
+
+    .slide--accent { background: linear-gradient(125deg, #20213a, var(--accent) 170%); color: #fff; }
+
+    .eyebrow {
+      font-size: clamp(11px, 1.4vw, 14px);
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .slide--cover .eyebrow, .slide--accent .eyebrow { color: rgba(255,255,255,.72); }
+
+    h1 {
+      font-size: clamp(36px, 6.4vw, 84px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 50px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    h3 { font-size: clamp(16px, 2vw, 22px); font-weight: 800; margin-bottom: 8px; }
+
+    p { font-size: clamp(14px, 1.7vw, 20px); line-height: 1.6; color: var(--muted); }
+    .slide--cover p, .slide--accent p { color: rgba(255,255,255,.78); }
+
+    .lead { max-width: 60ch; font-size: clamp(15px, 2vw, 24px); }
+
+    .tagline { max-width: 34ch; margin-top: 20px; font-size: clamp(16px, 2.2vw, 26px); color: rgba(255,255,255,.86); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+    .pill {
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: clamp(11px, 1.3vw, 14px);
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255,255,255,.08);
+    }
+
+    .grid { display: grid; gap: clamp(12px, 2vw, 22px); margin-top: 26px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--accent-soft);
+      border: 1px solid rgba(66,87,217,.12);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2.2vw, 28px);
+    }
+
+    .card--plain { background: #fff; border-color: rgba(0,0,0,.09); box-shadow: 0 6px 22px rgba(20,20,40,.05); }
+    .card p { font-size: clamp(13px, 1.35vw, 16px); }
+
+    .num {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; margin-bottom: 12px;
+    }
+
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; margin-bottom: 12px;
+    }
+
+    ul.clean { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+    ul.clean li {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: clamp(14px, 1.6vw, 18px); line-height: 1.5;
+    }
+    ul.clean li::before { content: '✓'; color: var(--success); font-weight: 900; }
+
+    .steps { display: grid; gap: 12px; margin-top: 22px; counter-reset: step; }
+    .step {
+      display: flex; gap: 16px; align-items: center;
+      background: #fff; border: 1px solid rgba(0,0,0,.08);
+      border-radius: 14px; padding: 14px 18px;
+    }
+    .step .num { margin: 0; flex: 0 0 auto; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
+    .flow b {
+      background: var(--accent-soft); color: var(--accent);
+      border-radius: 12px; padding: 12px 18px; font-size: clamp(13px, 1.5vw, 17px);
+    }
+    .flow span { color: var(--muted); font-weight: 800; }
+
+    .stat { font-size: clamp(28px, 4vw, 52px); font-weight: 900; color: var(--accent); line-height: 1; }
+    .slide--accent .stat { color: #fff; }
+
+    .code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #1f2033; color: #e8e9ff;
+      padding: 16px 20px; border-radius: 12px;
+      font-size: clamp(12px, 1.4vw, 16px); line-height: 1.7;
+      overflow-x: auto; margin-top: 18px;
+    }
+
+    /* Kartu putih di atas slide gelap tetap memakai teks gelap */
+    .slide--accent .card--plain,
+    .slide--accent .step { color: var(--ink); }
+    .slide--accent .card--plain p,
+    .slide--accent .step p { color: var(--muted); }
+
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding-left: 18px; margin-top: 20px;
+      font-size: clamp(16px, 2vw, 24px); font-weight: 600;
+    }
+
+    /* Controls */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 4px;
+      background: rgba(0,0,0,.06); z-index: 20;
+    }
+    .progress { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+
+    .footer {
+      position: fixed; bottom: 18px; left: 24px; right: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 20; pointer-events: none;
+      font-size: 12px; color: var(--muted);
+    }
+    .slide--cover ~ .footer, body.cover .footer { color: rgba(255,255,255,.6); }
+
+    .nav { position: fixed; bottom: 16px; right: 22px; display: flex; gap: 8px; z-index: 30; }
+    .nav button {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(0,0,0,.12); background: #fff; color: var(--ink);
+      font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    }
+    .nav button:hover { background: var(--accent); color: #fff; }
+
+    .hint { position: fixed; bottom: 44px; left: 24px; font-size: 11px; color: var(--muted); z-index: 20; }
+
+    @media (max-width: 760px) {
+      .g4, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g2 { grid-template-columns: 1fr; }
+      .hint { display: none; }
+      .footer { left: 16px; right: 16px; bottom: 12px; }
+      .nav { bottom: 10px; right: 12px; }
+    }
+
+    @media print {
+      body { overflow: visible; background: #fff; }
+      .deck { height: auto; }
+      .slide { position: relative; display: flex !important; page-break-after: always; height: 100vh; animation: none; }
+      .topbar, .nav, .hint, .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="progress" id="progress"></div></div>
+
+  <main class="deck" id="deck">
+    <!-- 1 -->
+    <section class="slide slide--cover active">
+      <div class="eyebrow">Presentasi Produk · 2026</div>
+      <h1>CASHY<br>Point Of Sales</h1>
+      <p class="tagline">Aplikasi kasir + inventory management dalam satu genggaman. Transaksi lebih cepat, stok lebih tertata, laba lebih jelas.</p>
+      <div class="pill-row">
+        <span class="pill">Vue 3 + Vuetify 3</span>
+        <span class="pill">Mobile First</span>
+        <span class="pill">Tunai & QRIS</span>
+        <span class="pill">Gratis & Open Source</span>
+      </div>
+      <p style="margin-top:26px;font-size:14px">disusun oleh <strong style="color:#fff">itsmebroarif</strong></p>
+    </section>
+
+    <!-- 2 -->
+    <section class="slide">
+      <div class="eyebrow">Latar Belakang</div>
+      <h2>Masalah sehari-hari usaha kecil</h2>
+      <p class="lead">Transaksi dan stok sering berjalan sendiri-sendiri, sehingga data sulit dipercaya saat dibutuhkan.</p>
+      <div class="grid g2">
+        <div class="card"><h3>Catat manual</h3><p>Penjualan dicatat di kertas, rawan hilang dan sulit direkap.</p></div>
+        <div class="card"><h3>Stok tidak sinkron</h3><p>Kasir menjual, gudang tidak tahu stok berkurang.</p></div>
+        <div class="card"><h3>Laba tidak jelas</h3><p>Harga modal tidak tercatat, untung/rugi hanya tebakan.</p></div>
+        <div class="card"><h3>Tidak mobile friendly</h3><p>Aplikasi sulit dipakai kasir di HP saat ramai.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="slide slide--accent">
+      <div class="eyebrow">Solusi</div>
+      <h2>Satu aplikasi untuk kasir, gudang, dan laporan</h2>
+      <p class="lead">CASHY menggabungkan alur transaksi, pergerakan stok, perhitungan laba, dan cetak struk dalam satu sistem yang saling terhubung.</p>
+      <div class="grid g4">
+        <div class="card card--plain"><div class="icon">🧾</div><h3>Kasir</h3><p>Transaksi cepat, tunai atau QRIS.</p></div>
+        <div class="card card--plain"><div class="icon">📦</div><h3>Gudang</h3><p>Stok masuk/keluar & mutasi.</p></div>
+        <div class="card card--plain"><div class="icon">📊</div><h3>Laporan</h3><p>Laba rugi otomatis.</p></div>
+        <div class="card card--plain"><div class="icon">🖨️</div><h3>Struk</h3><p>Cetak rapi & identitas usaha.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="slide">
+      <div class="eyebrow">Value Proposition</div>
+      <h2>Kenapa harus menggunakan CASHY?</h2>
+      <div class="grid g2">
+        <div class="card card--plain"><div class="num">1</div><h3>All-in-one</h3><p>Tidak perlu aplikasi terpisah untuk kasir dan stok. Semua data terhubung otomatis.</p></div>
+        <div class="card card--plain"><div class="num">2</div><h3>Mobile first</h3><p>Bottom navigation, bottom sheet, dan sortasi yang nyaman dipakai di layar HP.</p></div>
+        <div class="card card--plain"><div class="num">3</div><h3>Stok selalu akurat</h3><p>Setiap checkout mengurangi stok dan mencatat mutasi penjualan secara otomatis.</p></div>
+        <div class="card card--plain"><div class="num">4</div><h3>Laba transparan</h3><p>Harga modal + modal awal menghasilkan laba/rugi dan saldo akhir yang jelas.</p></div>
+        <div class="card card--plain"><div class="num">5</div><h3>Data aman & portabel</h3><p>Data tersimpan lokal, bisa di-backup JSON dan diekspor CSV kapan saja.</p></div>
+        <div class="card card--plain"><div class="num">6</div><h3>Gratis & open source</h3><p>Tidak ada biaya langganan. Kode terbuka dan mudah dikembangkan.</p></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="slide">
+      <div class="eyebrow">Arsitektur</div>
+      <h2>Teknologi yang digunakan</h2>
+      <div class="grid g4">
+        <div class="card"><h3>Vue 3</h3><p>Composition API + Vue Router untuk navigasi halaman.</p></div>
+        <div class="card"><h3>Vuex</h3><p>State terpusat: produk, keranjang, histori, mutasi, keuangan.</p></div>
+        <div class="card"><h3>Vuetify 3</h3><p>UI konsisten, light/dark mode, komponen responsif.</p></div>
+        <div class="card"><h3>localStorage + PWA</h3><p>Data bertahan setelah refresh, siap dipasang di HP.</p></div>
+      </div>
+      <div class="quote">Komponen dibuat reusable — <strong>PageShell, StatCard, BaseDialog, SortControl, CartPanel, AppAlert, ReceiptPaper</strong> — dipakai ulang di seluruh modul.</div>
+    </section>
+
+    <!-- 6 -->
+    <section class="slide">
+      <div class="eyebrow">Peta Modul</div>
+      <h2>Tujuh halaman, satu alur kerja</h2>
+      <div class="flow">
+        <b>Halaman</b><span>→</span><b>Stok Barang</b><span>→</span><b>Gudang</b><span>→</span><b>Pesanan</b>
+      </div>
+      <div class="flow">
+        <b>Laporan</b><span>→</span><b>Histori</b><span>→</span><b>Setelan</b><span>+</span><b>Tutorial</b>
+      </div>
+      <ul class="clean">
+        <li>Desktop: sidebar bisa diperkecil jadi ikon saja.</li>
+        <li>Mobile: bottom navigation 7 menu, sortasi via bottom sheet.</li>
+        <li>Setiap halaman punya deskripsi SEO untuk preview WhatsApp.</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide slide--accent">
+      <div class="eyebrow">Cara Pakai · Onboarding</div>
+      <h2>Mulai dari nol dalam 5 langkah</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><h3>Buat Jenis</h3><p>Buka Stok Barang → Add Category, misal “Makanan”.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h3>Tambah Produk</h3><p>Isi nama, harga jual, <strong>harga modal</strong>, dan stok.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h3>Cek Gudang</h3><p>Stok awal otomatis tercatat sebagai mutasi masuk.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h3>Atur Modal Awal</h3><p>Buka Laporan → Atur Modal Awal.</p></div></div>
+        <div class="step"><div class="num">5</div><div><h3>Backup & transaksi pertama</h3><p>Unduh backup JSON, lalu coba checkout satu pesanan.</p></div></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide">
+      <div class="eyebrow">Cara Pakai · Sehari-hari</div>
+      <h2>Alur transaksi kasir</h2>
+      <div class="grid g4">
+        <div class="card card--plain"><div class="num">1</div><h3>Pilih Jenis</h3><p>Filter produk memakai chip Jenis atau Semua Jenis.</p></div>
+        <div class="card card--plain"><div class="num">2</div><h3>Tambah Produk</h3><p>Ketuk kartu atau tombol Tambah, atur jumlah di keranjang.</p></div>
+        <div class="card card--plain"><div class="num">3</div><h3>Pilih Pembayaran</h3><p>Wizard: Tunai (isi cash, kembalian otomatis) atau QRIS.</p></div>
+        <div class="card card--plain"><div class="num">4</div><h3>Checkout & struk</h3><p>Stok berkurang, mutasi tercatat, struk langsung bisa dicetak.</p></div>
+      </div>
+      <p style="margin-top:18px">QRIS diunggah sekali di <strong>Setelan</strong>, lalu ditampilkan di wizard untuk di-scan customer.</p>
+    </section>
+
+    <!-- 9 -->
+    <section class="slide">
+      <div class="eyebrow">Cara Pakai · Gudang</div>
+      <h2>Inventory management untuk tim gudang</h2>
+      <div class="grid g3">
+        <div class="card"><h3>Stok Masuk</h3><p>Tombol <strong>Masuk</strong> → isi jumlah & catatan supplier. Stok bertambah.</p></div>
+        <div class="card"><h3>Stok Keluar</h3><p>Tombol <strong>Keluar</strong> untuk barang dipakai/dipindah. Penjualan tercatat otomatis.</p></div>
+        <div class="card"><h3>Alert</h3><p>Peringatan muncul saat stok menipis (≤5) atau habis di dashboard.</p></div>
+      </div>
+      <ul class="clean">
+        <li>Riwayat mutasi bisa difilter: Masuk, Keluar, Penjualan.</li>
+        <li>Nilai inventaris dihitung otomatis dari harga × stok.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide slide--accent">
+      <div class="eyebrow">Cara Pakai · Laporan</div>
+      <h2>Dari transaksi menjadi laba/rugi</h2>
+      <div class="code">Total Penjualan − Total Modal (HPP) = Laba / Rugi
+Saldo Akhir = Modal Awal + Laba / Rugi</div>
+      <div class="grid g3">
+        <div class="card card--plain"><div class="stat">Rp</div><h3>Modal Awal</h3><p>Dana awal usaha, diatur di halaman Laporan.</p></div>
+        <div class="card card--plain"><div class="stat">%</div><h3>Harga Modal</h3><p>Diisi per produk agar HPP dan laba akurat.</p></div>
+        <div class="card card--plain"><div class="stat">↗</div><h3>Ekspor CSV</h3><p>Log transaksi lengkap untuk dibawa ke Excel.</p></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide">
+      <div class="eyebrow">Cara Pakai · Panduan</div>
+      <h2>Tutorial bawaan di dalam aplikasi</h2>
+      <p class="lead">Tab <strong>Tutorial</strong> tersedia lewat ikon bantuan di header, sidebar, dan tombol Panduan di dashboard.</p>
+      <div class="grid g3">
+        <div class="card"><h3>Mulai dari 0</h3><p>Langkah setup pertama kali.</p></div>
+        <div class="card"><h3>Kasir & QRIS</h3><p>Alur transaksi sampai cetak struk.</p></div>
+        <div class="card"><h3>Gudang & Laporan</h3><p>Mutasi stok dan perhitungan laba.</p></div>
+      </div>
+      <div class="quote">Setiap langkah punya tombol langsung ke halaman yang dibahas — pengguna tidak perlu menghafal menu.</div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide">
+      <div class="eyebrow">Keunggulan Tambahan</div>
+      <h2>Detail kecil yang terasa besar</h2>
+      <ul class="clean">
+        <li><strong>Struk thermal</strong> dengan font monospace, metadata usaha, dan barcode.</li>
+        <li><strong>Light / dark mode</strong> bawaan Vuetify, preferensi tersimpan.</li>
+        <li><strong>Animasi halus</strong> pada halaman, kartu, dan dialog.</li>
+        <li><strong>Alert kontekstual</strong> untuk stok menipis, stok habis, dan status data.</li>
+        <li><strong>Komponen reusable</strong> membuat aplikasi mudah dikembangkan.</li>
+      </ul>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide slide--cover">
+      <div class="eyebrow">Mulai Sekarang</div>
+      <h1>Coba CASHY<br>Point Of Sales</h1>
+      <p class="tagline">Kasir cepat, gudang tertata, laba jelas — langsung dari HP Anda.</p>
+      <div class="pill-row">
+        <span class="pill">yarn serve → localhost:8080</span>
+        <span class="pill">github.com/itsmebroarif/rocksolid-pos</span>
+        <span class="pill">Gratis & Open Source</span>
+      </div>
+      <p style="margin-top:28px;font-size:18px;font-weight:700;color:#fff">Terima kasih — Q &amp; A</p>
+    </section>
+  </main>
+
+  <div class="hint">← → / Spasi untuk berpindah · geser di HP</div>
+  <div class="footer"><span>CASHY Point Of Sales</span><span id="counter">1 / 13</span></div>
+  <div class="nav">
+    <button id="prev" aria-label="Sebelumnya">‹</button>
+    <button id="next" aria-label="Berikutnya">›</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progress = document.getElementById('progress');
+    const counter = document.getElementById('counter');
+    let index = 0;
+
+    function show(next) {
+      index = Math.max(0, Math.min(slides.length - 1, next));
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      document.body.classList.toggle('cover', slides[index].classList.contains('slide--cover'));
+      progress.style.width = ((index + 1) / slides.length) * 100 + '%';
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      if (location.hash !== '#' + (index + 1)) history.replaceState(null, '', '#' + (index + 1));
+    }
+
+    document.getElementById('next').addEventListener('click', () => show(index + 1));
+    document.getElementById('prev').addEventListener('click', () => show(index - 1));
+
+    document.addEventListener('keydown', (event) => {
+      if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(event.key)) { event.preventDefault(); show(index + 1); }
+      if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); show(index - 1); }
+      if (event.key === 'Home') show(0);
+      if (event.key === 'End') show(slides.length - 1);
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (event) => {
+      const delta = event.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(delta) > 60) show(delta < 0 ? index + 1 : index - 1);
+    }, { passive: true });
+
+    const initial = parseInt((location.hash || '#1').slice(1), 10) - 1;
+    show(Number.isFinite(initial) ? initial : 0);
+  </script>
+</body>
+</html>
