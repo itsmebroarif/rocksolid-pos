@@ -18,7 +18,7 @@
       <v-card class="pa-4 pa-sm-5 meta-card anim-rise" variant="outlined">
         <v-row no-gutters class="g-3">
           <v-col cols="12" md="6">
-            <v-text-field v-model="businessForm.name" label="Nama Usaha" placeholder="CASHY Point Of Sales" />
+            <v-text-field v-model="businessForm.name" label="Nama Usaha" placeholder="Aplikasi Kasir Kami" />
           </v-col>
           <v-col cols="12" md="6">
             <v-text-field v-model="businessForm.phone" label="Telepon" placeholder="0812-0000-0000" />
@@ -41,6 +41,45 @@
             Simpan Identitas
           </v-btn>
         </div>
+      </v-card>
+    </section>
+
+    <!-- QRIS -->
+    <section class="page-section">
+      <SectionHeader title="QRIS / Barcode Pembayaran" subtitle="Dapat di-scan oleh customer saat transaksi">
+        <template #actions>
+          <v-btn size="small" variant="tonal" color="var(--app-accent)" class="text-none" prepend-icon="mdi-upload" @click="qrisInput?.click()">
+            Unggah QRIS
+          </v-btn>
+        </template>
+      </SectionHeader>
+      <input ref="qrisInput" type="file" accept="image/*" class="d-none" @change="onQrisFile" />
+      <v-card class="pa-4 pa-sm-5 qris-card anim-rise" variant="outlined">
+        <v-row no-gutters class="g-4">
+          <v-col cols="12" sm="4" class="d-flex justify-center">
+            <div v-if="qris.image" class="qris-preview pa-2">
+              <v-img :src="qris.image" max-width="170" max-height="170" contain />
+            </div>
+            <div v-else class="qris-empty d-flex flex-column align-center justify-center pa-6">
+              <v-icon icon="mdi-qrcode" size="40" color="medium-emphasis" />
+              <span class="text-caption text-medium-emphasis mt-2">Belum ada QRIS</span>
+            </div>
+          </v-col>
+          <v-col cols="12" sm="8">
+            <v-text-field v-model="qrisForm.note" label="Catatan (opsional)" placeholder="Contoh: QRIS Toko Utama" />
+            <div class="text-caption text-medium-emphasis mb-3">
+              Gambar QRIS akan muncul di wizard pembayaran saat checkout. Maksimal 3 MB, otomatis dikompres.
+            </div>
+            <div class="d-flex flex-wrap ga-2">
+              <v-btn color="var(--app-accent)" size="small" class="text-none" prepend-icon="mdi-content-save" @click="saveQrisNote">
+                Simpan Catatan
+              </v-btn>
+              <v-btn v-if="qris.image" color="error" variant="tonal" size="small" class="text-none" prepend-icon="mdi-delete-outline" @click="removeQris">
+                Hapus QRIS
+              </v-btn>
+            </div>
+          </v-col>
+        </v-row>
       </v-card>
     </section>
 
@@ -129,6 +168,52 @@ function setColor (color) {
   store.commit('SET_THEME_COLOR', color)
 }
 
+// QRIS
+const qris = computed(() => store.state.qris)
+const qrisInput = ref(null)
+const qrisForm = reactive({ note: store.state.qris.note || '' })
+watch(() => store.state.qris, (value) => { qrisForm.note = value.note || '' }, { deep: true })
+
+function onQrisFile (event) {
+  const file = event.target.files?.[0]
+  if (!file) return
+  if (!file.type.startsWith('image/')) {
+    notify('File harus berupa gambar', 'error')
+    event.target.value = ''
+    return
+  }
+  if (file.size > 3 * 1024 * 1024) {
+    notify('Ukuran gambar maksimal 3 MB', 'error')
+    event.target.value = ''
+    return
+  }
+  const reader = new FileReader()
+  reader.onload = () => {
+    const img = new Image()
+    img.onload = () => {
+      const max = 720
+      const scale = Math.min(1, max / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(img.width * scale)
+      canvas.height = Math.round(img.height * scale)
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+      store.commit('SET_QRIS', { image: canvas.toDataURL('image/jpeg', 0.85), note: qrisForm.note })
+      notify('QRIS berhasil diunggah')
+    }
+    img.src = reader.result
+  }
+  reader.readAsDataURL(file)
+  event.target.value = ''
+}
+function saveQrisNote () {
+  store.commit('SET_QRIS', { note: qrisForm.note })
+  notify('Catatan QRIS tersimpan')
+}
+function removeQris () {
+  store.commit('CLEAR_QRIS')
+  notify('QRIS dihapus')
+}
+
 // Business metadata
 const businessForm = reactive({ ...store.state.business })
 watch(() => store.state.business, (business) => Object.assign(businessForm, business), { deep: true })
@@ -181,6 +266,7 @@ function downloadData () {
     movements: store.state.movements,
     capital: store.state.capital,
     business: store.state.business,
+    qris: store.state.qris,
     themeColor: store.state.themeColor,
     themeMode: store.state.themeMode,
     sort: store.state.sort,
@@ -262,8 +348,20 @@ function doConfirm () {
   letter-spacing: 0.3px;
 }
 
-.meta-card {
+.meta-card,
+.qris-card {
   border-color: var(--app-border);
   background: var(--app-surface-soft);
 }
+
+.qris-preview,
+.qris-empty {
+  width: 100%;
+  max-width: 190px;
+  min-height: 150px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
 </style>

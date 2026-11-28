@@ -20,7 +20,7 @@
               <div class="flex-grow-1 min-width-0">
                 <div class="text-body-2 font-weight-bold">{{ formatDate(record.date) }}</div>
                 <div class="text-caption text-medium-emphasis">
-                  {{ record.items.length }} item · Cash {{ formatRupiah(record.cash) }}
+                  {{ record.items.length }} item · {{ record.paymentMethod === 'qris' ? 'QRIS' : 'Tunai' }} · {{ formatRupiah(record.cash) }}
                 </div>
               </div>
               <v-btn icon="mdi-printer" size="small" variant="text" color="var(--app-accent)" title="Cetak struk" @click.stop="openReceipt(record)" />
@@ -48,6 +48,10 @@
               <div class="d-flex justify-space-between text-caption text-medium-emphasis">
                 <span>Change</span>
                 <span>{{ formatRupiah(record.change) }}</span>
+              </div>
+              <div class="d-flex justify-space-between text-caption mt-1">
+                <span class="text-medium-emphasis">Metode pembayaran</span>
+                <span class="font-weight-medium">{{ record.paymentMethod === 'qris' ? 'QRIS' : 'Tunai / Cash' }}</span>
               </div>
               <div v-if="record.profit !== undefined" class="d-flex justify-space-between text-caption mt-1">
                 <span class="text-medium-emphasis">Laba / Rugi</span>

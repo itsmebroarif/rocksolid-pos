@@ -88,8 +88,9 @@ const steps = {
   kasir: [
     { icon: 'mdi-view-grid-outline', title: 'Buka halaman Pesanan', description: 'Filter kategori dengan tombol Show All atau pilih kategori tertentu.', to: '/order', actionLabel: 'Buka Pesanan' },
     { icon: 'mdi-cursor-pointer', title: 'Pilih barang', description: 'Ketuk kartu barang untuk menambahkannya ke keranjang. Jumlah bisa diatur di keranjang.', tips: ['Di mobile, keranjang ada di tombol bawah', 'Di desktop, keranjang ada di sisi kanan'], to: '/order' },
-    { icon: 'mdi-cash', title: 'Masukkan uang cash', description: 'Isi nominal uang yang diterima. Kembalian dihitung otomatis.', to: '/order' },
-    { icon: 'mdi-check-circle-outline', title: 'Checkout', description: 'Pastikan cash cukup, lalu tekan Checkout. Stok berkurang otomatis dan mutasi tercatat.', to: '/order' },
+    { icon: 'mdi-cash-register', title: 'Pilih metode pembayaran', description: 'Di wizard checkout pilih Tunai atau QRIS.', tips: ['Tunai: isi uang cash, kembalian dihitung otomatis', 'QRIS: customer scan gambar QRIS dari Setelan'], to: '/order' },
+    { icon: 'mdi-qrcode', title: 'Bayar dengan QRIS', description: 'Pastikan QRIS sudah diunggah agar bisa ditampilkan untuk di-scan customer.', to: '/settings', actionLabel: 'Atur QRIS' },
+    { icon: 'mdi-check-circle-outline', title: 'Checkout', description: 'Tekan Checkout untuk tunai atau Konfirmasi QRIS. Stok berkurang otomatis dan mutasi tercatat.', to: '/order' },
     { icon: 'mdi-printer', title: 'Cetak struk', description: 'Buka Histori, tekan ikon printer pada transaksi, lalu pilih Cetak.', tips: ['Struk memakai font kertas thermal', 'Identitas usaha diatur di Setelan'], to: '/history', actionLabel: 'Buka Histori' }
   ],
   gudang: [
@@ -107,6 +108,7 @@ const steps = {
   ],
   pengaturan: [
     { icon: 'mdi-download', title: 'Backup & restore', description: 'Unduh data JSON dan kembalikan lagi bila diperlukan.', to: '/settings', actionLabel: 'Buka Setelan' },
+    { icon: 'mdi-qrcode', title: 'Unggah QRIS', description: 'Tambahkan gambar QRIS agar customer bisa scan saat pembayaran di wizard checkout.', to: '/settings', actionLabel: 'Unggah QRIS' },
     { icon: 'mdi-palette', title: 'Ganti warna aksen', description: 'Pilih salah satu swatch warna di sidebar desktop atau halaman Setelan.', to: '/settings' },
     { icon: 'mdi-weather-night', title: 'Mode terang / gelap', description: 'Gunakan tombol matahari/bulan di kanan atas header.', tips: ['Preferensi tersimpan otomatis'] },
     { icon: 'mdi-card-text-outline', title: 'Identitas usaha', description: 'Isi nama, alamat, telepon, email, NPWP, dan pesan footer untuk dicetak di struk.', to: '/settings', actionLabel: 'Atur Identitas Usaha' }

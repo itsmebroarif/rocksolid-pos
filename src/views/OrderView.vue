@@ -1,5 +1,7 @@
 <template>
   <PageShell :bottom-pad="mobile">
+    <SectionHeader title="Pesanan" subtitle="Pilih produk, lalu bayar dengan tunai atau QRIS" />
+
     <!-- Alert -->
     <AppAlert
       v-if="outOfStockCount"
@@ -10,10 +12,10 @@
       <v-btn to="/inventory" size="small" color="warning" variant="tonal" class="text-none mt-3">Buka Gudang</v-btn>
     </AppAlert>
 
-    <!-- Category filter -->
+    <!-- Jenis filter -->
     <section>
-      <SectionHeader title="Category" />
-      <div class="d-flex flex-wrap ga-2">
+      <SectionHeader title="Jenis" subtitle="Filter produk berdasarkan jenis" />
+      <div class="filter-panel pa-3 d-flex flex-wrap ga-2">
         <v-btn
           size="small"
           color="#2fb67a"
@@ -22,7 +24,7 @@
           prepend-icon="mdi-view-grid-outline"
           @click="activeCategory = null"
         >
-          Show All
+          Semua Jenis
         </v-btn>
         <v-btn
           v-for="category in categories"
@@ -40,7 +42,7 @@
 
     <!-- Items + cart -->
     <section class="page-section">
-      <SectionHeader title="Items">
+      <SectionHeader title="Produk" subtitle="Ketuk produk atau tombol Tambah untuk memasukkan ke order">
         <template #actions>
           <SortControl :model-value="orderSort" :options="itemSortOptions" @update:model-value="setOrderSort" />
         </template>
@@ -59,20 +61,25 @@
               @click="add(item)"
               @keyup.enter="add(item)"
             >
-              <div class="d-flex justify-space-between align-start">
-                <v-avatar color="primary" variant="tonal" size="40" class="flex-shrink-0">
-                  <v-icon icon="mdi-package-variant-closed" size="21" />
-                </v-avatar>
-                <v-btn icon="mdi-plus-circle-outline" color="primary" variant="text" size="small" @click.stop="add(item)" />
-              </div>
+              <v-avatar color="primary" variant="tonal" size="40" class="flex-shrink-0">
+                <v-icon icon="mdi-package-variant-closed" size="21" />
+              </v-avatar>
               <div class="text-body-2 font-weight-bold mt-3 text-truncate">{{ item.name }}</div>
               <div class="text-caption text-medium-emphasis text-truncate">
-                {{ categoryName(item.categoryId) || 'Tanpa kategori' }}
+                {{ categoryName(item.categoryId) || 'Tanpa jenis' }}
               </div>
-              <div class="text-subtitle-2 font-weight-bold mt-3" style="color: var(--app-accent)">
-                {{ formatRupiah(item.price) }}
+              <div class="d-flex justify-space-between align-center mt-3 ga-2">
+                <span class="text-subtitle-2 font-weight-bold" style="color: var(--app-accent)">
+                  {{ formatRupiah(item.price) }}
+                </span>
+                <v-btn size="small" color="var(--app-accent)" variant="tonal" class="text-none flex-shrink-0" prepend-icon="mdi-plus" @click.stop="add(item)">
+                  Tambah
+                </v-btn>
               </div>
-              <div class="text-caption text-medium-emphasis">Stok: {{ item.stock }}</div>
+              <div class="d-flex align-center ga-2 mt-2">
+                <span class="text-caption text-medium-emphasis">Stok: {{ item.stock }}</span>
+                <StatusChip :stock="Number(item.stock) || 0" :limit="lowLimit" />
+              </div>
             </v-card>
           </div>
           <EmptyState
@@ -134,10 +141,12 @@ import PageShell from '../components/PageShell.vue'
 import ReceiptDialog from '../components/ReceiptDialog.vue'
 import SectionHeader from '../components/SectionHeader.vue'
 import SortControl from '../components/SortControl.vue'
-import { formatRupiah } from '../store'
+import StatusChip from '../components/StatusChip.vue'
+import { formatRupiah, LOW_STOCK_LIMIT } from '../store'
 
 const store = useStore()
 const { mobile } = useDisplay()
+const lowLimit = LOW_STOCK_LIMIT
 
 const categories = computed(() => store.state.categories)
 const cartCount = computed(() => store.getters.cartCount)
@@ -195,9 +204,15 @@ function openLastReceipt () {
 </script>
 
 <style scoped>
+.filter-panel {
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface-soft);
+}
+
 .order-item-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
   gap: 12px;
 }
 

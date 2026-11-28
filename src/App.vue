@@ -2,6 +2,19 @@
   <v-app>
     <!-- Top bar -->
     <v-app-bar app flat height="56" color="#1f2033" class="pos-topbar">
+      <template #prepend>
+        <v-btn
+          v-if="!mobile"
+          :icon="sidebarRail ? 'mdi-menu-open' : 'mdi-menu'"
+          color="white"
+          variant="text"
+          size="small"
+          class="ml-2 mr-1"
+          aria-label="Perkecil atau besarkan sidebar"
+          title="Perkecil / besarkan sidebar"
+          @click="store.commit('TOGGLE_SIDEBAR')"
+        />
+      </template>
       <v-app-bar-title class="text-white font-weight-bold text-body-1">
         Aplikasi Kasir <span class="text-caption text-grey-lighten-1 font-weight-regular ml-1">v1.0</span>
       </v-app-bar-title>
@@ -41,7 +54,15 @@
     </v-app-bar>
 
     <!-- Desktop sidebar -->
-    <v-navigation-drawer v-if="!mobile" app permanent width="206" class="pos-drawer">
+    <v-navigation-drawer
+      v-if="!mobile"
+      app
+      permanent
+      width="206"
+      :rail="sidebarRail"
+      :rail-width="68"
+      class="pos-drawer"
+    >
       <v-list nav density="compact" class="pt-4 px-2">
         <v-list-item
           v-for="item in navItems"
@@ -55,9 +76,13 @@
       </v-list>
 
       <template #append>
-        <div class="px-5 pb-5">
+        <div v-if="sidebarRail" class="d-flex flex-column align-center ga-2 py-4">
+          <v-btn icon="mdi-heart-outline" size="small" variant="text" color="medium-emphasis" href="https://trakteer.id/itsmebroarif/tip?open=true" target="_blank" rel="noopener" aria-label="Donate" title="Donate" />
+          <v-btn icon="mdi-palette-outline" size="small" variant="text" color="medium-emphasis" to="/settings" aria-label="Tema" title="Tema" />
+        </div>
+        <div v-else class="px-5 pb-5">
           <a
-            href="https://saweria.co/"
+            href="https://trakteer.id/itsmebroarif/tip?open=true"
             target="_blank"
             rel="noopener"
             class="donate-link text-caption font-weight-medium text-decoration-none"
@@ -132,6 +157,7 @@ const activeNav = ref(route.name)
 watch(() => route.name, (name) => { activeNav.value = name })
 
 const themeColor = computed(() => store.state.themeColor)
+const sidebarRail = computed(() => store.state.sidebarRail)
 const isDark = computed(() => store.state.themeMode === 'dark')
 const cartCount = computed(() => store.getters.cartCount)
 

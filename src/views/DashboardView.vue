@@ -3,9 +3,9 @@
     <!-- Hero -->
     <div class="dash-hero pa-5 pa-sm-7 mb-2 anim-rise">
       <div class="hero-left">
-        <div class="text-overline font-weight-bold hero-overline">Point of Sales · Inventory</div>
+        <div class="text-overline font-weight-bold hero-overline">Aplikasi Kasir v1.2</div>
         <h1 class="text-h5 text-sm-h4 font-weight-bold mt-1 hero-title">
-          Selamat datang di Cashy Point Of Sales
+          Selamat datang di Kasir Kami
         </h1>
         <p class="text-body-2 hero-subtitle mt-2 mb-4">
           Silahkan Gunakan Aplikasi Ini Untuk Melakukan Sebuah Transaksi Disini Dan Jangan Lupa Support Kami

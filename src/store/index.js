@@ -24,6 +24,8 @@ const defaultState = () => ({
   capital: 0,
   capitalUpdatedAt: null,
   business: defaultBusiness(),
+  qris: { image: null, note: '' },
+  sidebarRail: false,
   backedUp: false,
   sort: {
     items: 'name-asc',
@@ -44,6 +46,7 @@ function loadState () {
       ...saved,
       sort: { ...fresh.sort, ...(saved.sort || {}) },
       business: { ...fresh.business, ...(saved.business || {}) },
+      qris: { ...fresh.qris, ...(saved.qris || {}) },
       movements: Array.isArray(saved.movements) ? saved.movements : []
     }
   } catch (e) {
@@ -249,6 +252,15 @@ const store = createStore({
     SET_THEME_COLOR (state, color) {
       state.themeColor = color
       applyThemeColor(color)
+    },
+    TOGGLE_SIDEBAR (state) {
+      state.sidebarRail = !state.sidebarRail
+    },
+    SET_QRIS (state, payload) {
+      state.qris = { ...state.qris, ...payload }
+    },
+    CLEAR_QRIS (state) {
+      state.qris = { image: null, note: '' }
     },
     SET_CAPITAL (state, amount) {
       state.capital = Math.max(0, Number(amount) || 0)

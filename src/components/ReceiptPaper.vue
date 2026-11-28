@@ -41,13 +41,19 @@
         <span>{{ formatRupiah(transaction.total) }}</span>
       </div>
       <div class="receipt-row">
-        <span>Cash</span>
-        <span>{{ formatRupiah(transaction.cash) }}</span>
+        <span>Metode</span>
+        <span>{{ paymentLabel }}</span>
       </div>
-      <div class="receipt-row">
-        <span>Kembalian</span>
-        <span>{{ formatRupiah(transaction.change) }}</span>
-      </div>
+      <template v-if="isCash">
+        <div class="receipt-row">
+          <span>Cash</span>
+          <span>{{ formatRupiah(transaction.cash) }}</span>
+        </div>
+        <div class="receipt-row">
+          <span>Kembalian</span>
+          <span>{{ formatRupiah(transaction.change) }}</span>
+        </div>
+      </template>
 
       <div class="receipt-dash" />
       <div class="receipt-center receipt-footer">*** {{ business.footer }} ***</div>
@@ -70,6 +76,8 @@ const props = defineProps({
 const store = useStore()
 const business = computed(() => ({ ...store.state.business, ...(props.transaction.business || {}) }))
 const shortId = computed(() => (props.transaction.id || '').split('-').pop().toUpperCase().slice(0, 6))
+const isCash = computed(() => props.transaction.paymentMethod !== 'qris')
+const paymentLabel = computed(() => (props.transaction.paymentMethod === 'qris' ? 'QRIS' : 'Tunai / Cash'))
 </script>
 
 <style scoped>

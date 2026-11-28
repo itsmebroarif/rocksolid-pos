@@ -37,7 +37,7 @@
         <div class="flex-grow-1 min-width-0">
           <div class="text-body-2 font-weight-bold">{{ formatDate(trx.date) }}</div>
           <div class="text-caption text-medium-emphasis">
-            {{ trx.items.length }} item · Modal {{ formatRupiah(trx.cogs || 0) }}
+            {{ trx.items.length }} item · {{ trx.paymentMethod === 'qris' ? 'QRIS' : 'Tunai' }} · Modal {{ formatRupiah(trx.cogs || 0) }}
           </div>
         </div>
         <div class="text-right sales-cell flex-shrink-0">
