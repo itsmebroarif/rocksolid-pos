@@ -51,3 +51,7 @@ yarn install
 yarn serve   # development → http://localhost:8080
 yarn build   # production → dist/
 ```
+
+> **Catatan Node 26:** file `.yarnrc` mengaktifkan `--ignore-engines true` karena
+> `@achrinza/node-ipc` (dependensi `@vue/cli-shared-utils`) belum mendeklarasikan
+> dukungan engine Node 26, sehingga `yarn install` tanpa pengaturan ini gagal.
