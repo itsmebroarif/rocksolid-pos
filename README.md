@@ -55,3 +55,10 @@ yarn build   # production → dist/
 > **Catatan Node 26:** file `.yarnrc` mengaktifkan `--ignore-engines true` karena
 > `@achrinza/node-ipc` (dependensi `@vue/cli-shared-utils`) belum mendeklarasikan
 > dukungan engine Node 26, sehingga `yarn install` tanpa pengaturan ini gagal.
+
+## SEO / share link
+
+`public/index.html` berisi metadata Open Graph dan Twitter Card (judul, deskripsi, gambar,
+canonical) agar tautan terbaca rapi saat dibagikan ke WhatsApp. `src/plugins/seo.js`
+memperbarui metadata tersebut per halaman. Saat deploy ke domain tetap, ganti nilai
+`og:url` dan `link rel="canonical"` di `index.html` dengan alamat produksi.
