@@ -1,19 +1,53 @@
-# rocksolid
+# CASHY Point Of Sales
 
-## Project setup
-```
+Aplikasi kasir (Point of Sales) + Inventory Management berbasis **Vue 3 + Vuetify 3**,
+terinspirasi dari `cashy-pied.vercel.app`, dengan pendekatan **mobile-first**.
+
+## Fitur
+
+- **Halaman (Dashboard)** — hero dengan quick actions, KPI (barang, nilai stok, transaksi,
+  laba/rugi), setup progress, aktivitas terakhir, dan ringkasan gudang.
+- **Stok Barang** — kelola kategori & barang (nama, harga jual, **harga modal**, stok).
+- **Gudang** — inventory management: total unit, nilai inventaris, stok masuk/keluar,
+  riwayat mutasi, peringatan stok menipis/habis.
+- **Pesanan** — filter kategori, keranjang, qty, cash, kembalian, checkout (stok berkurang
+  otomatis & mutasi penjualan tercatat), lalu bisa langsung cetak struk.
+- **Laporan** — modal awal, total penjualan, HPP, laba/rugi, saldo akhir, log transaksi
+  dan rincian laba per barang, ekspor CSV.
+- **Histori** — riwayat transaksi, detail, pengurutan, dan cetak struk.
+- **Tutorial** — modul bertab (Mulai dari 0, Kasir, Gudang, Laporan, Pengaturan) dengan
+  langkah yang punya tombol langsung ke halaman terkait.
+- **Setelan** — identitas usaha untuk struk, backup/restore JSON, ekspor CSV, hapus data,
+  tema warna, dan kontak developer.
+- **Tampilan** — light/dark mode bawaan Vuetify (tersimpan), animasi halus pada halaman,
+  kartu, dan dialog, alert kontekstual, serta dialog bergaya elegan.
+- **Struk** — kertas thermal dengan font monospace, header metadata badan usaha,
+  rincian item, total/cash/kembalian, footer, dan barcode. Bisa dicetak lewat `window.print()`.
+
+## Komponen reusable
+
+`src/components/` berisi komponen yang dipakai berulang:
+
+| Komponen | Fungsi |
+| --- | --- |
+| `PageShell` | wrapper halaman + padding aman bottom nav |
+| `SectionHeader` | judul bagian + slot aksi |
+| `SectionDivider` | horizontal rules berlabel |
+| `StatCard` | kartu statistik (opsional link) |
+| `BaseDialog` | dialog dasar dengan transisi elegan |
+| `ConfirmDialog` | konfirmasi hapus di atas `BaseDialog` |
+| `AppAlert` | alert info/success/warning/error |
+| `SortControl` | sort dropdown (desktop) / bottom sheet (mobile) |
+| `CartPanel` | keranjang kasir (panel desktop & bottom sheet mobile) |
+| `ReceiptPaper` / `ReceiptDialog` | struk & dialog cetak |
+| `ThemeSwatches` | pemilih warna aksen |
+| `StatusChip` | badge stok menipis/habis |
+| `TutorialStep` | langkah tutorial |
+
+## Perintah
+
+```bash
 yarn install
+yarn serve   # development → http://localhost:8080
+yarn build   # production → dist/
 ```
-
-### Compiles and hot-reloads for development
-```
-yarn serve
-```
-
-### Compiles and minifies for production
-```
-yarn build
-```
-
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
